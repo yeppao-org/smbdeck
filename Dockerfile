@@ -8,8 +8,8 @@
 # Base images are pinned by digest (multi-arch index). Bump them together with
 # the Go version in go.mod and the Makefile.
 
-ARG GO_IMAGE=golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
-ARG ALPINE_IMAGE=alpine:3.24.3@sha256:b3413572228e34bd1c9245f5565e6cd127005655e8a7899aef33d8e83255c9e6
+ARG GO_IMAGE=golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868
+ARG ALPINE_IMAGE=alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 # --- smbdeck: a static binary, cross-compiled on the build platform ---------
 FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS build
@@ -67,10 +67,15 @@ LABEL org.opencontainers.image.title="smbdeck" \
 # Packages pinned to exact versions (Renovate proposes the updates, see
 # renovate.json): a rebuild never picks up a different Samba silently.
 RUN apk add --no-cache \
-      samba-server=4.23.8-r0 \
-      samba-common-tools=4.23.8-r0 \
+      samba-server=4.23.15-r0 \
+      samba-common-tools=4.23.15-r0 \
       avahi=0.9_rc4-r0 \
       tini=0.19.0-r3 \
+      busybox=1.37.0-r35 \
+      busybox-binsh=1.37.0-r35 \
+      ssl_client=1.37.0-r35 \
+      libcrypto3=3.5.10-r0 \
+      libssl3=3.5.10-r0 \
  && rm -rf /etc/avahi/services/* /var/cache/apk/* \
  && addgroup -S -g 10001 smbdeck \
  && adduser -S -D -H -u 10001 -G smbdeck -s /sbin/nologin -h /nonexistent -g smbdeck smbdeck \

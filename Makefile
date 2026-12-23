@@ -13,7 +13,7 @@
 # build cache live in one named volume ($(GO_CACHE), or a directory when
 # given an absolute path, as in CI); `make clean-cache` removes the volume.
 
-GO_IMAGE      ?= golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+GO_IMAGE      ?= golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868
 LINT_IMAGE    ?= golangci/golangci-lint:v2.15.0-alpine@sha256:2ba875b990f1d8501ad4ec19be1ea0701e316ec3a4b764f7b129f62f01318bbf
 HELM_IMAGE    ?= alpine/helm:4.3.1@sha256:e3f8d5c462d75470fbb1fce79ad5c20063657096d1f98c0fcea869e2600e2e5e
 TRIVY_IMAGE   ?= aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c

@@ -15,8 +15,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 IMAGE=${IMAGE:-smbdeck:dev}
-GO_IMAGE=${GO_IMAGE:-golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280}
-ALPINE_IMAGE=${ALPINE_IMAGE:-alpine:3.24.3@sha256:b3413572228e34bd1c9245f5565e6cd127005655e8a7899aef33d8e83255c9e6}
+GO_IMAGE=${GO_IMAGE:-golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868}
+ALPINE_IMAGE=${ALPINE_IMAGE:-alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf}
 GO_CACHE=${GO_CACHE:-smbdeck-gomod}
 ID="smbdeck-it-$$"
 NET="$ID" STATE="$ID-state" STATUS="$ID-status" ROOT="$ID-root"
