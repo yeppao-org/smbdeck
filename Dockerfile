@@ -66,6 +66,8 @@ LABEL org.opencontainers.image.title="smbdeck" \
 # from the copies in /usr/share/smbdeck.
 # Packages pinned to exact versions (Renovate proposes the updates, see
 # renovate.json): a rebuild never picks up a different Samba silently.
+# The busybox upgrade creates a klogd account; no syslog daemon runs here, and
+# the name would collide with a share account, so it is removed.
 RUN apk add --no-cache \
       samba-server=4.23.15-r0 \
       samba-common-tools=4.23.15-r0 \
@@ -77,6 +79,7 @@ RUN apk add --no-cache \
       libcrypto3=3.5.10-r0 \
       libssl3=3.5.10-r0 \
  && rm -rf /etc/avahi/services/* /var/cache/apk/* \
+ && deluser klogd \
  && addgroup -S -g 10001 smbdeck \
  && adduser -S -D -H -u 10001 -G smbdeck -s /sbin/nologin -h /nonexistent -g smbdeck smbdeck \
  && mkdir -p /usr/share/smbdeck /run/smbdeck/etc /run/smbdeck-discovery /state /status /roots \
