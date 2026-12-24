@@ -21,7 +21,7 @@
       "customType": "regex",
       "description": "Alpine packages pinned in the Dockerfile",
       "managerFilePatterns": ["/(^|/)Dockerfile$/"],
-      "matchStrings": ["\\s(?<depName>[a-z][a-z0-9-]*)=(?<currentValue>[0-9][^\\s\\\\]*)"],
+      "matchStrings": ["\\s(?<depName>[a-z][a-z0-9._+-]*)=(?<currentValue>[0-9][^\\s\\\\]*)"],
       "datasourceTemplate": "repology",
       "packageNameTemplate": "alpine_3_24/{{{depName}}}",
       "versioningTemplate": "loose"
